@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 3%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 6%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 6%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 217 91% 60%;
+    --radius: 0.75rem;
+    
+    /* Custom status colors */
+    --status-safe: 160 84% 39%;
+    --status-warning: 38 92% 50%;
+    --status-critical: 0 84% 60%;
+    --status-neutral: 215 16% 47%;
+    
+    /* Chart colors */
+    --chart-1: 217 91% 60%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 0 84% 60%;
+    --chart-5: 263 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Rajdhani', sans-serif;
+    @apply font-semibold tracking-tight;
+  }
+  
+  code, .mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.5);
+}
+
+/* Glassmorphism card styles */
+.glass-card {
+  @apply rounded-xl border border-white/10 shadow-lg;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.glass-card:hover {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Status indicator animations */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+}
+
+.pulse-critical {
+  animation: pulse-glow 2s infinite;
+}
+
+@keyframes scan-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scan-animation {
+  position: relative;
+  overflow: hidden;
+}
+
+.scan-animation::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.8), transparent);
+  animation: scan-line 2s linear infinite;
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.4);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+}
+
+/* Risk level badges */
+.risk-low {
+  @apply bg-emerald-500/20 text-emerald-400 border-emerald-500/30;
+}
+
+.risk-medium {
+  @apply bg-amber-500/20 text-amber-400 border-amber-500/30;
+}
+
+.risk-high {
+  @apply bg-orange-500/20 text-orange-400 border-orange-500/30;
+}
+
+.risk-critical {
+  @apply bg-red-500/20 text-red-400 border-red-500/30;
+}
+
+/* Navigation item styles */
+.nav-item {
+  @apply flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 transition-all duration-200;
+}
+
+.nav-item:hover {
+  @apply bg-slate-800/50 text-slate-100;
+}
+
+.nav-item.active {
+  @apply bg-blue-500/10 text-blue-400 border-r-2 border-blue-500;
+}
+
+/* Stat card hover effect */
+.stat-card {
+  @apply transition-all duration-300;
+}
+
+.stat-card:hover {
+  @apply transform -translate-y-1;
+  box-shadow: 0 10px 40px -10px rgba(59, 130, 246, 0.3);
+}
+
+/* Table styles */
+.threat-table tr {
+  @apply transition-colors duration-200;
+}
+
+.threat-table tr:hover {
+  background: rgba(59, 130, 246, 0.05);
+}
+
+/* Button glow variants */
+.btn-glow-blue {
+  @apply bg-blue-600 hover:bg-blue-500 text-white;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+}
+
+.btn-glow-red {
+  @apply bg-red-600 hover:bg-red-500 text-white;
+  box-shadow: 0 0 15px rgba(220, 38, 38, 0.5);
+}
+
+.btn-glow-green {
+  @apply bg-emerald-600 hover:bg-emerald-500 text-white;
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+}
+
+/* Connection status indicator */
+.connection-indicator {
+  @apply w-2 h-2 rounded-full;
+}
+
+.connection-indicator.connected {
+  @apply bg-emerald-400;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.8);
+}
+
+.connection-indicator.disconnected {
+  @apply bg-red-400;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+/* Device type icons */
+.device-icon {
+  @apply w-10 h-10 rounded-lg flex items-center justify-center;
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.1));
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+/* Chart container */
+.chart-container {
+  @apply rounded-xl p-4;
+  background: rgba(15, 23, 42, 0.4);
+}
+
+/* Alert priority colors */
+.priority-1 { @apply text-slate-400; }
+.priority-2 { @apply text-blue-400; }
+.priority-3 { @apply text-amber-400; }
+.priority-4 { @apply text-orange-400; }
+.priority-5 { @apply text-red-400; }
+
+/* Smooth transitions */
+.page-transition {
+  @apply transition-all duration-300 ease-in-out;
+}
+
+/* Loading skeleton */
+.skeleton {
+  @apply animate-pulse bg-slate-800/50 rounded;
+}
+
+/* Toast customization for dark theme */
+[data-sonner-toaster] {
+  --normal-bg: rgba(15, 23, 42, 0.95);
+  --normal-border: rgba(59, 130, 246, 0.3);
+  --normal-text: #f8fafc;
+}
+
+/* Debug wrapper override */
+@layer base {
+  [data-debug-wrapper="true"] {
+    display: contents !important;
+  }
+}
